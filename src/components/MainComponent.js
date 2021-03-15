@@ -1,13 +1,23 @@
-import React, { Component, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import Header from './HeaderComponent';
 import Home from './HomeComponent';
 import MessList from './mess/MessListComponent';
 import ContactComponent from './ContactComponent';
 import Footer from './FooterComponent';
-import SearchBar from './SearchbarComponent';
-import { BrowserRouter } from 'react-router-dom';
+import SignUp from '../components/accounts/RegistrationComponent';
 import { Switch, Route, Redirect, withRouter } from 'react-router-dom';
 import { connect } from "react-redux";
+import SignInPage from './accounts/LoginPageComponent';
+import CreateMessForm from '../components/mess/CreateMessForm';
+import CreateMess from './mess/CreateMess';
+import BlogList from './blog/BlogList';
+import MyMessList from './mess/MyMessList';
+
+const mapStateToProps = (state) => {
+    return {
+        login: state.login
+    }
+}
 
 const HomePage = () => {
     return(
@@ -31,19 +41,26 @@ const Main = () => {
     })
     
     return(
-        <BrowserRouter>
             <div>
                 <Header />
                 <Switch>
-                    <Route path="/home" component={HomePage} />
-                    <Route exact path="/mess" component={MessList} />            
-                    <Route exact path="/contactus" component={ContactComponent} />
-                    <Redirect to="/home" />
+                    <Route exact path="/" component={HomePage} />
+                    <Route exact path="/mess/list/" component={MessList} />
+                    <Route exact path="/add-pg-mess/" component={CreateMess} />
+                    <Route path="/add-pg-mess/:mess_id/" component={CreateMessForm} />
+                    <Route path="/my-mess-list/" component={MyMessList} />
+                    <Route exact path="/login/" component={SignInPage} />         
+                    <Route exact path="/register/" component={() => <SignUp type={2} url="/login/" />} />                   
+                    <Route exact path="/forgot-password/" component={() => <SignUp type={3} url="/login/" />} />                   
+                    <Route exact path="contactus/" component={ContactComponent} />
+                    <Route exact path="/blogs/" component={BlogList} />
+                    <Route path="/blogs/:slug/" />
+                    {/* <Route exact path="/mess/list/" /> */}
+                    <Redirect to="/" />
                 </Switch>
                 <Footer />
             </div>
-        </BrowserRouter>
     );
 }
 
-export default Main;
+export default withRouter(connect(mapStateToProps)(Main));

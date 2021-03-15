@@ -1,148 +1,125 @@
-import React, { Component, useState  } from 'react';
+import React, { useEffect, useState  } from 'react';
+import { useLocation } from 'react-router-dom';
 import {  
+    Modal, ModalHeader, ModalBody,
     Navbar, 
     NavbarBrand, 
     Nav, 
-    NavbarToggler, 
-    NavItem, 
+    NavItem,
     Button } from 'reactstrap';
-import { NavLink } from 'react-router-dom';
 import Sidebar from './SidebarComponent';
+import SignIn from './accounts/LoginComponent';
+import SignUp from './accounts/RegistrationComponent';
+import Link from '@material-ui/core/Link';
+import axiosInstance, { checkLogin } from '../authentication/axios';
+import Menu from '@material-ui/core/Menu';
+import MenuItem from '@material-ui/core/MenuItem';
+import { useHistory } from 'react-router-dom/cjs/react-router-dom.min';
 
-// const Example = (props) => {
-//     const [activeIndex, setActiveIndex] = useState(0);
-//     const [animating, setAnimating] = useState(false);
-  
-//     const next = () => {
-//       if (animating) return;
-//       const nextIndex = activeIndex === items.length - 1 ? 0 : activeIndex + 1;
-//       setActiveIndex(nextIndex);
-//     }
-  
-//     const previous = () => {
-//       if (animating) return;
-//       const nextIndex = activeIndex === 0 ? items.length - 1 : activeIndex - 1;
-//       setActiveIndex(nextIndex);
-//     }
-  
-//     const goToIndex = (newIndex) => {
-//       if (animating) return;
-//       setActiveIndex(newIndex);
-//     }
-  
-//     const slides = items.map((item) => {
-//       return (
-//         <CarouselItem
-//           onExiting={() => setAnimating(true)}
-//           onExited={() => setAnimating(false)}
-//           key={item.src}
-//         >
-//           <img src={item.src} alt={item.altText} />
-//           <CarouselCaption captionText={item.caption} captionHeader={item.caption} />
-//         </CarouselItem>
-//       );
-//     });
-  
-//     return (
-//       <Carousel
-//         activeIndex={activeIndex}
-//         next={next}
-//         previous={previous}
-//       >
-//         <CarouselIndicators items={items} activeIndex={activeIndex} onClickHandler={goToIndex} />
-//         {slides}
-//         <CarouselControl direction="prev" directionText="Previous" onClickHandler={previous} />
-//         <CarouselControl direction="next" directionText="Next" onClickHandler={next} />
-//       </Carousel>
-//     );
-// }
+function SimpleMenu() {
+    const history = useHistory();
+    const [anchorEl, setAnchorEl] = React.useState(null);
+    const handleClick = (event) => {
+        setAnchorEl(event.currentTarget);
+    };
+
+    const handleClose = () => {
+        setAnchorEl(null);
+    };
+
+    const handleLogout = () => {
+        localStorage.removeItem('access_token');
+        localStorage.removeItem('refresh_token');
+        axiosInstance.defaults.headers['Authorization'] = null;
+        history.push('/login/');
+    }
+
+    return (
+        <div>
+            <Button outline aria-controls="simple-menu" aria-haspopup="true" onClick={handleClick}>
+                Open Menu
+            </Button>
+            <Menu
+                id="simple-menu"
+                anchorEl={anchorEl}
+                keepMounted
+                open={Boolean(anchorEl)}
+                onClose={handleClose}
+            >
+                <MenuItem onClick={handleClose}>Profile</MenuItem>
+                <MenuItem onClick={handleClose}>My account</MenuItem>
+                <MenuItem onClick={handleLogout}>Logout</MenuItem>
+            </Menu>
+        </div>
+    );
+}
 
 function Header() {
+    const [isModalOpen, setModal] = useState(false);
+    const [formType, setModelValue] = useState(1);
+    const [loggedIn, setLoggedIn] = useState(false);
+
+    let location = useLocation();
+    function toggleModal() {
+        setModal(!isModalOpen);
+    }
+    function changeToSignIn() {
+        setModelValue(1);
+    }
+    function changeToSignUp() {
+        setModelValue(2);
+    }
+    function changeToForgot() {
+        setModelValue(3);
+    }
+    useEffect(() => {
+        setLoggedIn(checkLogin());
+    });
+
     return (
         <React.Fragment>
-
             <Sidebar pageWrapId={'page-wrap'} outerContainerId={'outer-container'} />
-            <Navbar dark expand="md">
+            <Navbar dark expand="md"  sticky="top" >
                 <div className="container">                            
                     <NavbarBrand className="mr-auto" href="/">
-                        <img src="assets/images/logo.gif" style={{backgroundColor: "white"}} height="40" width="90" alt="Ristorante Con Fusion" />
-                    </NavbarBrand>                    
-                    <Nav className="ml-auto" navbar>
-                        <NavItem>
-                            <Button outline>
-                                <span className="fa fa-sign-in fa-lg"></span> Login
-                            </Button>
-                        </NavItem>
-                    </Nav>                      
+                        <img src="/assets/images/logo.gif" style={{backgroundColor: "white"}} height="40" width="90" alt="Apka room" />
+                    </NavbarBrand> 
+                    {
+                        loggedIn === false 
+                        ?                   
+                        <Nav className="ml-auto" navbar>
+                            <NavItem>
+                                <Button outline onClick={toggleModal} disabled={location.pathname === '/login/' || location.pathname === '/register/' || location.pathname === '/forgot/' ? true : false}>
+                                    <Link to="/#SignIn"><span className="fa fa-sign-in fa-lg"></span> Login / Register</Link>
+                                </Button>
+                            </NavItem>
+                        </Nav>              
+                        :
+                        <SimpleMenu />
+                    }        
                 </div>
-            </Navbar>             
-
+            </Navbar>
+            <Modal isOpen={isModalOpen} onToggle={toggleModal}>
+                <ModalHeader toggle={toggleModal} style={{ textAlign: 'right' }} />
+                <ModalBody>
+                    {formType === 1
+                    ?
+                        <SignIn changeToSignUp={changeToSignUp} changeToForgot={changeToForgot} toggleModal={toggleModal} />
+                    :
+                    formType === 2 
+                    ?
+                        <SignUp changeToSignIn={changeToSignIn} type={2} />
+                    :   
+                        <SignUp changeToSignIn={changeToSignIn} type={3} />
+                    }   
+                </ModalBody>
+            </Modal>             
         </React.Fragment>
     );
 }
 
-// Carousel.propTypes = {
-//     // the current active slide of the carousel
-//     activeIndex: PropTypes.number,
-//     // a function which should advance the carousel to the next slide (via activeIndex)
-//     next: PropTypes.func.isRequired,
-//     // a function which should advance the carousel to the previous slide (via activeIndex)
-//     previous: PropTypes.func.isRequired,
-//     // controls if the left and right arrow keys should control the carousel
-//     keyboard: PropTypes.bool,
-//     /* If set to "hover", pauses the cycling of the carousel on mouseenter and resumes the cycling of the carousel on
-//      * mouseleave. If set to false, hovering over the carousel won't pause it. (default: "hover")
-//      */
-//     pause: PropTypes.oneOf(['hover', false]),
-//     // Autoplays the carousel after the user manually cycles the first item. If "carousel", autoplays the carousel on load.
-//     // This is how bootstrap defines it... I would prefer a bool named autoplay or something...
-//     ride: PropTypes.oneOf(['carousel']),
-//     // the interval at which the carousel automatically cycles (default: 5000)
-//     // If set to false, carousel will not Autoplay (i.e. will not automatically cycle).
-//     interval: PropTypes.oneOfType([
-//       PropTypes.number,
-//       PropTypes.string,
-//       PropTypes.bool,
-//     ]),
-//     children: PropTypes.array,
-//     // called when the mouse enters the Carousel
-//     mouseEnter: PropTypes.func,
-//     // called when the mouse exits the Carousel
-//     mouseLeave: PropTypes.func,
-//     // controls whether the slide animation on the Carousel works or not
-//     slide: PropTypes.bool,
-//     cssModule: PropTypes.object,
-//     // controls whether the touch gestures on the Carousel works or not (default: true)
-//     enableTouch: PropTypes.bool,
-// };
-
-// CarouselItem.propTypes = {
-//     ...Transition.propTypes,
-//     tag: PropTypes.oneOfType([PropTypes.func, PropTypes.string]),
-//     in: PropTypes.bool,
-//     cssModule: PropTypes.object,
-//     children: PropTypes.node,
-//     slide: PropTypes.bool,
-// };
-
-// CarouselControl.propTypes = {
-//     direction: PropTypes.oneOf(['prev', 'next']).isRequired,
-//     onClickHandler: PropTypes.func.isRequired,
-//     cssModule: PropTypes.object,
-//     directionText: PropTypes.string
-// };
-
-// CarouselIndicators.propTypes = {
-//     items: PropTypes.array.isRequired,
-//     activeIndex: PropTypes.number.isRequired,
-//     cssModule: PropTypes.object,
-//     onClickHandler: PropTypes.func.isRequired
-// };
-
-// CarouselCaption.propTypes = {
-//     captionHeader: PropTypes.node,
-//     captionText: PropTypes.node.isRequired,
-//     cssModule: PropTypes.object
-// };
+// Navbar.propTypes = {
+//     fixed: PropTypes.string,
+// }
 
 export default Header;

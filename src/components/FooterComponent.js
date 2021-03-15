@@ -7,8 +7,8 @@ function Footer() {
                     <div className="col-4 offset-1 col-sm-2">
                         <h5>Links</h5>
                         <ul className="list-unstyled">
-                            <li><a href="/home">Home</a></li>
-                            <li><a href="/aboutus">About</a></li>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/aboutus/">About</a></li>
                             <li><a href="/menu">Menu</a></li>
                             <li><a href="/contactus">Contact</a></li>
                         </ul>
@@ -16,13 +16,10 @@ function Footer() {
                     <div className="col-7 col-sm-5">
                         <h5>Our Address</h5>
                         <address>
-                        121, Clear Water Bay Road<br />
-                        Clear Water Bay, Kowloon<br />
-                        HONG KONG<br />
-                        <i className="fa fa-phone fa-lg"></i>: +852 1234 5678<br />
-                        <i className="fa fa-fax fa-lg"></i>: +852 8765 4321<br />
-                        <i className="fa fa-envelope fa-lg"></i>: <a href="mailto:confusion@food.net">
-                                confusion@food.net</a>
+                        134, Seikhpara Road<br />
+                        <i className="fa fa-phone fa-lg"></i>:<a href="tel:917718245990">+91 7718245990</a><br />
+                        <i className="fa fa-envelope fa-lg"></i>: <a href="mailto:">
+                            apkaroom.support@apkaroom.com</a>
                         </address>
                     </div>
                     <div className="col-12 col-sm-4 align-self-center">
@@ -38,7 +35,7 @@ function Footer() {
                 </div>
                 <div className="row justify-content-center">
                     <div className="col-auto">
-                        <p>© Copyright 2018 Ristorante Con Fusion</p>
+                        <p>© Copyright 2021 Apkaroom</p>
                     </div>
                 </div>
             </div>

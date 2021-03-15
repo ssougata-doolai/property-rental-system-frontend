@@ -25,10 +25,10 @@
 .jumbotron {
     padding:70px 30px 70px 30px;
     margin:0px auto;
-    background: linear-gradient(145deg,#ff8389,#f14486);
+    /* background: linear-gradient(145deg,#ff8389,#f14486); */
     /* background: #64d9bd; */
     color:floralwhite;
-    text-shadow: #92B097  1px 0 10px;
+    text-shadow: #C60D0D 1px 0 10px;
     position: relative;
 }
 
@@ -62,40 +62,33 @@ address{
     border-radius: 5px;
 }
 
-
-.second-div {
+.create-ad-div {
     padding:70px 30px 70px 30px;
     margin:20px auto;
     background: linear-gradient(145deg,#e42bf5,#e4128c);
     color:floralwhite;
-    text-shadow: #F4A856 1px 0 10px;        
-    /*      
-    background: linear-gradient(145deg,#00bbf4,#0086e6);
-    background: linear-gradient(145deg,#c86dd7,#8249c8);
-    */
-}
-/* 
-.card {
-    background: linear-gradient(145deg,#c86dd7,#8249c8);    
-} */
-
-/* Searchbar */
-/* #floating_search_box {
-    position: absolute;
-    top: 80%;
-} */
-
-input[type="text"]
-{
-    width: 100%;
-    height: 96px;
-    font-size: 60px;
-    line-height: 1;
-    border: blueviolet;
-    border-radius: 5px;
+    text-shadow: #F4A856 1px 0 10px;  
+    border-radius: 5px;      
+         
+    /* background: linear-gradient(145deg,#ff6481,#d10083); */
+    /* background: linear-gradient(145deg,#00bbf4,#0086e6); */
+    /* background: linear-gradient(145deg,#c86dd7,#8249c8); */
+   
 }
 
-input[type="text"]::placeholder
+.whyChooseUs-div {
+  padding:70px 30px 70px 30px;
+  margin:20px auto;
+  /* background: linear-gradient(145deg,#e42bf5,#e4128c); */
+  color:floralwhite;
+  text-shadow: #F4A856 1px 0 10px;  
+  border-radius: 5px;           
+  /* background: linear-gradient(145deg,#ff6481,#d10083); */
+  background: linear-gradient(145deg,#00bbf4,#0086e6);
+  /* sbackground: linear-gradient(145deg,#c86dd7,#8249c8); */
+}
+
+.searche > input[type="text"]::placeholder
 {
     color: #e16868;
 }
@@ -143,8 +136,156 @@ input[type="text"]::placeholder
     top: 2%;
     width: 72%;
     z-index: 1;
+    margin:0px auto;
+}
+
+#filter_form {
+    position: fixed;
 }
 
 .list-div {
     margin: 42px 10px;
 }
+
+.third-div {
+    background-color: #026b96;
+    margin-bottom: 10rem;
+    margin-top: 10rem;
+    position: relative;
+  }
+  
+  .third-div::before,
+  .third-div::after {
+    background: url("https://dzhblogstorage.blob.core.windows.net/public/curve.svg") center bottom no-repeat;
+    content: '';
+    height: 103px;
+    position: absolute;
+    width: 100%;
+  }
+  
+  .third-div::before {
+    bottom: 100%;
+  }
+  
+  .third-div::after {
+    top: 100%;
+    transform: scaleY(-1);
+  }
+  
+  .tabs-third-div {
+    color: white;
+    padding: 1.5rem;
+  }
+  
+  .tabs-buttons {
+    margin-bottom: 1rem;
+  }
+  
+  button {
+    background-color: white;
+    border: 1px solid white;
+    border-radius: 3px;
+    padding: .4rem .8rem;
+  }
+  
+  .tab-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  @media (min-width: 980px) {
+    .tabs-third-div {
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      width: 800px;
+    }
+  
+    .tab-content {
+      flex-direction: row;
+    }
+    
+    .tab-content .text {
+      margin-right: 1rem;
+    }
+}
+  
+.divider {
+  /* minor cosmetics */
+  display: table;
+  font-size: 24px;
+  text-align: center;
+  width: 75%; /* divider width */
+  margin: 40px auto; /* spacing above/below */
+}
+.divider span {
+  display: table-cell;
+  position: relative;
+}
+.divider span:first-child,
+.divider span:last-child {
+  width: 50%;
+  top: 13px; /* adjust vertical align */
+  -moz-background-size: 100% 2px; /* line width */
+  background-size: 100% 2px; /* line width */
+  background-position: 0 0, 0 100%;
+  background-repeat: no-repeat;
+}
+.divider span:first-child {
+  /* color changes in here */
+  background-image: -webkit-gradient(
+    linear,
+    0 0,
+    0 100%,
+    from(transparent),
+    to(#000)
+  );
+  background-image: -webkit-linear-gradient(180deg, transparent, #000);
+  background-image: -moz-linear-gradient(180deg, transparent, #000);
+  background-image: -o-linear-gradient(180deg, transparent, #000);
+  background-image: linear-gradient(90deg, transparent, #000);
+}
+.divider span:nth-child(2) {
+  color: #000;
+  padding: 0px 5px;
+  width: auto;
+  white-space: nowrap;
+}
+.divider span:last-child {
+  /* color changes in here */
+  background-image: -webkit-gradient(
+    linear,
+    0 0,
+    0 100%,
+    from(#000),
+    to(transparent)
+  );
+  background-image: -webkit-linear-gradient(180deg, #000, transparent);
+  background-image: -moz-linear-gradient(180deg, #000, transparent);
+  background-image: -o-linear-gradient(180deg, #000, transparent);
+  background-image: linear-gradient(90deg, #000, transparent);
+}
+
+/* Why choose us div */
+.row-extra {
+  width:100%;
+  padding:0;
+  margin-top:7%;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  position:relative;
+}
+.svg-separator{
+  display: block;
+  background: 0 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 9;
+  -webkit-transform: translateY(-100%) translateY(2px);
+  transform: translateY(-100%) translateY(2px);
+  width: 100%;
+}
+.red{background-color:#d24d57;} 
