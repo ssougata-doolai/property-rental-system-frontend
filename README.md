@@ -1,70 +1,165 @@
-# Getting Started with Create React App
+# Property Rental System Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is a **ReactJS-based frontend** application for managing property rentals.  
+It enables users and administrators to manage property listings, amenities, images, bookings, and more, with a modern UI and API integration.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Features
+- Beautiful, responsive UI built with **Material-UI** and **Bootstrap**  
+- Client-side routing using **React Router DOM**  
+- State management with **Redux + Thunk**  
+- Data fetching via **Axios**  
+- Form handling and validation  
+- Image upload and gallery management  
+- Logging support via **Redux Logger** for development  
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## 🛠️ Tech Stack
+- React  
+- Redux & Redux Thunk  
+- React Router DOM  
+- Material-UI (Core, Icons, Lab)  
+- Bootstrap  
+- Axios  
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+---
 
-### `npm test`
+## 📂 Project Setup
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 1. Clone the repository
+```bash
+git clone https://github.com/ssougata-doolai/property-rental-system-frontend.git
+cd property-rental-system-frontend
+```
 
-### `npm run build`
+### 2. Install dependencies
+```bash
+npm install
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 3. Start the development server
+```bash
+npm start
+```
+Your app should now be running at **http://localhost:3000**.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 4. Build for production
+```bash
+npm run build
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 5. Run tests (if any)
+```bash
+npm test
+```
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## 📄 Folder Structure
+```
+property-rental-system-frontend/
+├── .eslintcache
+├── .gitignore
+├── package-lock.json
+├── package.json
+├── public/
+│   ├── assets/
+│   │   └── images/
+│   │       ├── curve.svg
+│   │       ├── getStarted.png
+│   │       ├── home.jpg
+│   │       ├── img1.jpg
+│   │       ├── img2.jpg
+│   │       ├── img3.jpg
+│   │       ├── logo.gif
+│   │       ├── logo.png
+│   │       ├── messImg1.jpeg
+│   │       ├── messImg2.jpeg
+│   │       ├── messImg3.jpeg
+│   │       └── messImg4.jpg
+│   ├── favicon.ico
+│   ├── index.html
+│   ├── logo192.png
+│   ├── logo512.png
+│   ├── manifest.json
+│   └── robots.txt
+├── README.md
+└── src/
+    ├── App.css
+    ├── App.js
+    ├── App.test.js
+    ├── authentication/
+    │   └── axios.js
+    ├── comp/
+    │   ├── Home.js
+    │   └── modules/
+    │       ├── theme.js
+    │       └── withRoot.js
+    ├── components/
+    │   ├── accounts/
+    │   │   ├── LoginComponent.js
+    │   │   ├── LoginPageComponent.js
+    │   │   └── RegistrationComponent.js
+    │   ├── BackdropComponent.js
+    │   ├── blog/
+    │   │   ├── BlogDetails.js
+    │   │   └── BlogList.js
+    │   ├── ContactComponent.js
+    │   ├── FooterComponent.js
+    │   ├── HeaderComponent.js
+    │   ├── home/
+    │   │   ├── AboutUsDiv.js
+    │   │   ├── BlogsDiv.js
+    │   │   ├── CreateAdDiv.js
+    │   │   ├── Info.js
+    │   │   ├── SliderDiv.js
+    │   │   └── WhyChooseUsDiv.js
+    │   ├── HomeComponent.js
+    │   ├── MainComponent.js
+    │   ├── mess/
+    │   │   ├── CreateMess.js
+    │   │   ├── CreateMessForm.js
+    │   │   ├── CreateMessForm1.js
+    │   │   ├── MessAddressForm.js
+    │   │   ├── MessAmenitiesForm.js
+    │   │   ├── MessDetailsForm.js
+    │   │   ├── MessImagesForm.js
+    │   │   ├── MessListComponent.js
+    │   │   ├── MessRoomForm.js
+    │   │   └── MyMessList.js
+    │   ├── SearchbarComponent.js
+    │   ├── SidebarComponent.js
+    │   └── SnackbarComponent.js
+    ├── index.css
+    ├── index.js
+    ├── logo.svg
+    ├── redux/
+    │   ├── blog/
+    │   │   ├── ActionCreator.js
+    │   │   └── blog.js
+    │   ├── configureStore.js
+    │   ├── forms.js
+    │   ├── mess/
+    │   │   ├── ActionCreators.js
+    │   │   └── mess.js
+    │   └── reducer.js
+    ├── reportWebVitals.js
+    ├── setupTests.js
+    └── Sidebar.css
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+---
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## 🤝 Contributing
+Contributions are welcome!  
+If you'd like to contribute, please fork the repository and create a pull request.  
+For significant changes, open an issue first to discuss what you intend to work on.
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 📄 License
+This project is licensed under the **MIT License**.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
