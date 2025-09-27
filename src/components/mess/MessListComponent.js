@@ -94,7 +94,7 @@ function ImagesList({ images }) {
                 backButton={
                     <Button size="small" onClick={handleBack} disabled={activeStep === 0}>
                         {theme.direction === 'rtl' ? <KeyboardArrowRight /> : <KeyboardArrowLeft />}
-            Back
+            Prev
           </Button>
                 }
             />
@@ -126,7 +126,7 @@ function RenderMessItem({ mess }) {
             <div className="col-12 col-md-8">
                 <div className="row">
                     <div className="col-md-4">
-                        Expected rent per person
+                        <b>Expected rent per person</b>
                         <Divider />
                         {mess.rooms[0] ?
                             mess.rooms[0].expected_rent_per_person

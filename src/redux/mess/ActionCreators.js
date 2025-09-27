@@ -21,7 +21,7 @@ export const fetchMesses = (query) => (dispatch) => {
                 var errmess = new Error(error.request.response);
             }                    
             else {
-                var errmess = new Error(error.message);
+                errmess = new Error(error.message);
             }            
             throw errmess;   
         })
@@ -67,7 +67,7 @@ export const fetchMyMesses = () => (dispatch) => {
                 var errmess = new Error(error.request.response);
             }                    
             else {
-                var errmess = new Error(error.message);
+                errmess = new Error(error.message);
             }            
             throw errmess;   
         })

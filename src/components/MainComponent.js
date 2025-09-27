@@ -12,6 +12,8 @@ import CreateMessForm from '../components/mess/CreateMessForm';
 import CreateMess from './mess/CreateMess';
 import BlogList from './blog/BlogList';
 import MyMessList from './mess/MyMessList';
+import axios from 'axios';
+import BlogDetails from './blog/BlogDetails';
 
 const mapStateToProps = (state) => {
     return {
@@ -54,7 +56,7 @@ const Main = () => {
                     <Route exact path="/forgot-password/" component={() => <SignUp type={3} url="/login/" />} />                   
                     <Route exact path="contactus/" component={ContactComponent} />
                     <Route exact path="/blogs/" component={BlogList} />
-                    <Route path="/blogs/:slug/" />
+                    <Route path="/blogs/:slug/" component={BlogDetails} />
                     {/* <Route exact path="/mess/list/" /> */}
                     <Redirect to="/" />
                 </Switch>

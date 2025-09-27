@@ -52,6 +52,11 @@ function PostYourMess() {
 }
 
 function CreateAdDiv() {
+    const history = useHistory();
+    const createAd = () => {
+        history.push('/add-pg-mess/');
+    }
+
     return(
         <div className="container">
             <div className="create-ad-div">
@@ -63,8 +68,11 @@ function CreateAdDiv() {
                         </p>
                     </div>
                     <div className="col-12 col-md-6" style={{ textAlign: "center" }}>
-                        <img src="/assets/images/getStarted.png" alt="Get Started" />
-                    </div>
+                        <div className="div-item" onClick={createAd}>
+                            <h4>Get Started</h4>
+                        <i class="fa fa-arrow-circle-right fa-3x"></i>                   
+                        </div>
+                     </div>
                 </div>
             </div>                
         </div>

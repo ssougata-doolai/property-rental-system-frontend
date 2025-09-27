@@ -27,9 +27,11 @@
     margin:0px auto;
     /* background: linear-gradient(145deg,#ff8389,#f14486); */
     /* background: #64d9bd; */
+    background: linear-gradient(to right,#ff5858,#f857a6);
     color:floralwhite;
     text-shadow: #C60D0D 1px 0 10px;
     position: relative;
+    height: 70%;
 }
 
 address{
@@ -38,9 +40,9 @@ address{
     color:#856262;
 }
 
-.navbar-dark {
-    background-color: #332C44;
+.navbar {
     color: floralwhite;
+    box-shadow: 2px 2px 5px tomato;
 }
 
 .search-bar {
@@ -69,7 +71,7 @@ address{
     color:floralwhite;
     text-shadow: #F4A856 1px 0 10px;  
     border-radius: 5px;      
-         
+    /* background: linear-gradient(to right,#ff5858,#f857a6) */
     /* background: linear-gradient(145deg,#ff6481,#d10083); */
     /* background: linear-gradient(145deg,#00bbf4,#0086e6); */
     /* background: linear-gradient(145deg,#c86dd7,#8249c8); */
@@ -81,11 +83,22 @@ address{
   margin:20px auto;
   /* background: linear-gradient(145deg,#e42bf5,#e4128c); */
   color:floralwhite;
-  text-shadow: #F4A856 1px 0 10px;  
+  /* text-shadow: #F4A856 1px 0 10px;   */
   border-radius: 5px;           
   /* background: linear-gradient(145deg,#ff6481,#d10083); */
   background: linear-gradient(145deg,#00bbf4,#0086e6);
   /* sbackground: linear-gradient(145deg,#c86dd7,#8249c8); */
+}
+
+.div-item {
+  margin: 3%;
+  padding: 3%;
+  border: 1px solid ;
+  border-radius: 5px;
+}
+
+.div-item:hover {
+  transform: scale(1.02);
 }
 
 .searche > input[type="text"]::placeholder

@@ -79,7 +79,7 @@ function Header() {
     return (
         <React.Fragment>
             <Sidebar pageWrapId={'page-wrap'} outerContainerId={'outer-container'} />
-            <Navbar dark expand="md"  sticky="top" >
+            <Navbar color="light" light expand="md" sticky="top">
                 <div className="container">                            
                     <NavbarBrand className="mr-auto" href="/">
                         <img src="/assets/images/logo.gif" style={{backgroundColor: "white"}} height="40" width="90" alt="Apka room" />

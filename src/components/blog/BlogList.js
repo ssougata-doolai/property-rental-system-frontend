@@ -50,7 +50,7 @@ function DisplayBlogItem({blog}) {
                     </Typography>
                 </CardContent>
                 <div className={classes.controls}>
-                    <Link to={`/blogs/${blog.slug}`}>
+                    <Link to={`/blogs/${blog.slug}/`}>
                         Read more...   
                     </Link>
                     <Link to="">
@@ -106,11 +106,12 @@ function BlogList({ blogs, fetchBlogs }) {
         );
     }
     else {
+        console.log(blogs);
         return (
             <div style={{padding: '2%'}}>
             <div className="container">
                 <Grid container spacing={2}>
-                    {blogs.blogs.results.map((blog) => (
+                    {blogs.blogs.map((blog) => (
                         <Grid item xs={12} sm={6} key={blog.slug}>
                             <DisplayBlogItem blog={blog} />
                         </Grid>

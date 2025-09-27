@@ -2,6 +2,7 @@ import React from 'react';
 
 function AboutUsDiv() {
     return(
+        <React.Fragment>
         <div className="row-extra red">
             <div>
                 <svg id="" preserveAspectRatio="xMidYMax meet" className="svg-separator sep1" viewBox="0 0 1600 100" data-height="100">
@@ -37,24 +38,39 @@ function AboutUsDiv() {
                         s60.2,40,120,40s59.8,0,59.8,0l0.2,143H-60V96L-40,95.6z"></path>
                 </svg>                
             </div>
-            <div className="container" style={{ paddingTop: '2%', paddingBottom: '5%' }}>
+            <div className="" style={{ paddingTop: '2%', paddingBottom: '5%', marginLeft: '5%', marginRight: '5%' }}>
             <div className="divider"><span></span><span>About Us</span><span></span></div>
                 <div className="row" style={{ color: "white", textAlign: 'center' }}>
                     <div className="col-12 col-md-3">
+                        <div className="div-item">
+                        <i class="fa fa-bullseye fa-3x" aria-hidden="true"></i>
                         <h4>Our Aim</h4>
+                        </div>
                     </div>
                     <div className="col-12 col-md-3">
+                        <div className="div-item">
                         <h4>Our Mission</h4>
+                        </div>
                     </div>
                     <div className="col-12 col-md-3">
+                        <div className="div-item">
+                        <i class="fa fa-eye fa-3x" aria-hidden="true"></i>
                         <h4>Our Vission</h4>
+                        </div>
                     </div>
                     <div className="col-12 col-md-3">
+                        <div className="div-item">
+                        <i class="fa fa-sticky-note fa-3x" aria-hidden="true"></i>
                         <h4>Our privacy policy</h4>
+                        </div>
                     </div>
                 </div>
         </div>
         </div>
+        <div>
+            
+        </div>
+        </React.Fragment>
     );
 }
 
